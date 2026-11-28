@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# The JSON API mirrors what the pages already publish, but it should
+# not be indexed as standalone URLs (and it echoes the request host
+# back in error bodies — see /api/findings/<unknown-slug>).
+Disallow: /api/
+
+# Fix INT-1 (playground replication): /robots.txt previously returned
+# an unhandled HTTP 500 on the tested origin. Serving a plain static
+# file from public/ returns 200 with a normal body instead.
