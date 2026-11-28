@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # JACCS Finance — Web & API PT | VAPT Portfolio (Nuxt 3)
 
 A modern portfolio / case-study website built with **Nuxt 3 + Vue 3** that presents the
@@ -182,3 +183,6 @@ unavailable" placeholder instead of a broken-image icon (`@error` guard in
 | `23. kubernet essential.png` | IBM *Containers & Kubernetes Essentials* badge |
 | `21. AWS.png` | the AWS **practice question set** for CLF-C02, not the Cloud Practitioner exam itself |
 | `2. …` and `3. …` | duplicates — drop one once DO180 is exported |
+=======
+# vuthy-portfolio-v3
+>>>>>>> 159cd79d61472f7fa1b02329d60007a31ff62773
