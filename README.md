@@ -58,6 +58,11 @@ npm run preview    # preview the production build
 npm run generate   # static export → dist/ (for static hosting)
 ```
 
+## ⚙️ CI/CD
+
+- [Jenkinsfile](./Jenkinsfile) checks types, generates the static site, and archives `.output/public/` as a build artifact. The Jenkins agent must support Docker.
+- [GitHub Actions workflow](./.github/workflows/deploy.yml) builds and deploys the site to GitHub Pages.
+
 ## 📁 Project Structure
 
 ```
