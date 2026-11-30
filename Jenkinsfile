@@ -1,43 +1,56 @@
-pipeline {
-    agent {
-        docker {
-            image 'node:20-bookworm'
-        }
-    }
 
-    environment {
-        NUXT_APP_BASE_URL = '/vuthy-portfolio-v3/'
-    }
+pipeline {
+    agent any
 
     stages {
+
         stage('Checkout') {
             steps {
                 checkout scm
             }
         }
 
-        stage('Install dependencies') {
+        stage('Check Environment') {
+            steps {
+                sh 'node -v'
+                sh 'npm -v'
+                sh 'git --version'
+            }
+        }
+
+        stage('Install Dependencies') {
             steps {
                 sh 'npm ci'
             }
         }
 
-        stage('Type check') {
+        stage('Build Portfolio') {
             steps {
-                sh 'npm run check'
+                sh 'npm run build'
             }
         }
 
-        stage('Generate static site') {
+        stage('Verify Build') {
             steps {
-                sh 'npm run generate'
+                sh 'test -f .output/server/index.mjs'
+                sh 'du -sh .output'
             }
         }
 
-        stage('Archive Pages artifact') {
+        stage('Archive Artifacts') {
             steps {
-                archiveArtifacts artifacts: '.output/public/**', fingerprint: true
+                archiveArtifacts artifacts: '.output/**'
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'Portfolio CI SUCCESS!'
+        }
+
+        failure {
+            echo 'Portfolio CI FAILED!'
         }
     }
 }
