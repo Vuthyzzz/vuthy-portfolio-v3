@@ -19,7 +19,10 @@ interface Stats {
 
 useHead({ title: 'Visitors' })
 
-const { data, pending, error, refresh } = await useFetch<{ status: string; code: string; data: Stats }>('/api/stats')
+const { data, pending, error, refresh } = await useFetch<{ status: string; code: string; data: Stats }>('/api/stats', {
+  server: false,
+  lazy: true
+})
 
 const stats = computed(() => data.value?.data)
 const maxDay = computed(() => Math.max(1, ...(stats.value?.daily ?? []).map(d => d.count)))

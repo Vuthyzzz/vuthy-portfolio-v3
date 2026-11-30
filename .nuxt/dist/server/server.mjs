@@ -3,7 +3,7 @@ import { $fetch } from "E:/1. Information 2026/portfolio/node_modules/ofetch/dis
 import { baseURL } from "#internal/nuxt/paths";
 import { createHooks } from "E:/1. Information 2026/portfolio/node_modules/hookable/dist/index.mjs";
 import { getContext, executeAsync } from "E:/1. Information 2026/portfolio/node_modules/unctx/dist/index.mjs";
-import { sanitizeStatusCode, createError as createError$1 } from "E:/1. Information 2026/portfolio/node_modules/h3/dist/index.mjs";
+import { sanitizeStatusCode, createError as createError$1, appendHeader } from "E:/1. Information 2026/portfolio/node_modules/h3/dist/index.mjs";
 import { START_LOCATION, createMemoryHistory, createRouter, useRoute as useRoute$1, RouterView } from "vue-router";
 import { defu } from "E:/1. Information 2026/portfolio/node_modules/defu/dist/defu.mjs";
 import { hasProtocol, joinURL, parseURL, encodePath, decodePath, withQuery, isScriptProtocol } from "E:/1. Information 2026/portfolio/node_modules/ufo/dist/index.mjs";
@@ -21,6 +21,7 @@ const nuxtLinkDefaults = { "componentName": "NuxtLink" };
 const asyncDataDefaults = { "value": null, "errorValue": null, "deep": true };
 const fetchDefaults = {};
 const appId = "nuxt-app";
+const crawlLinks = true;
 function getNuxtAppCtx(id = appId) {
   return getContext(id, {
     asyncContext: false
@@ -234,6 +235,9 @@ function defineGetter(obj, key, val) {
 }
 const LayoutMetaSymbol = /* @__PURE__ */ Symbol("layout-meta");
 const PageRouteSymbol = /* @__PURE__ */ Symbol("route");
+function toArray$2(value) {
+  return Array.isArray(value) ? value : [value];
+}
 import.meta.url.replace(/\/app\/.*$/, "/");
 const useRouter = () => {
   return useNuxtApp()?.$router;
@@ -552,6 +556,7 @@ const configRouterOptions = {
   hashMode: false,
   scrollBehaviorType: "auto"
 };
+const hashMode = false;
 const routerOptions = {
   ...configRouterOptions,
   ...routerOptions0
@@ -592,12 +597,12 @@ const _routes = [
   {
     name: "index",
     path: "/",
-    component: () => import("./_nuxt/index-BNIQZkxe.js")
+    component: () => import("./_nuxt/index-T5Fl0TOK.js")
   },
   {
     name: "aboutme",
     path: "/aboutme",
-    component: () => import("./_nuxt/aboutme-7kteNgss.js")
+    component: () => import("./_nuxt/aboutme-DxsO7YQM.js")
   },
   {
     name: "contact",
@@ -607,17 +612,17 @@ const _routes = [
   {
     name: "project",
     path: "/project",
-    component: () => import("./_nuxt/project-D7LbjtIp.js")
+    component: () => import("./_nuxt/project-Bae7PSf3.js")
   },
   {
     name: "visitors",
     path: "/visitors",
-    component: () => import("./_nuxt/visitors-z45XeZMh.js")
+    component: () => import("./_nuxt/visitors-CWCLmna6.js")
   },
   {
     name: "action-plan",
     path: "/action-plan",
-    component: () => import("./_nuxt/action-plan-fmlrckOv.js")
+    component: () => import("./_nuxt/action-plan-BLkBu_9T.js")
   },
   {
     name: "methodology",
@@ -627,12 +632,12 @@ const _routes = [
   {
     name: "certifications",
     path: "/certifications",
-    component: () => import("./_nuxt/certifications-Dlp-M-vV.js")
+    component: () => import("./_nuxt/certifications-BvWR-aSt.js")
   },
   {
     name: "findings-slug",
     path: "/findings/:slug()",
-    component: () => import("./_nuxt/_slug_-s5iv1CW-.js")
+    component: () => import("./_nuxt/_slug_-DtwkGmou.js")
   }
 ];
 const validate = /* @__PURE__ */ defineNuxtRouteMiddleware(async (to) => {
@@ -675,7 +680,7 @@ const plugin = /* @__PURE__ */ defineNuxtPlugin({
     let __temp, __restore;
     let routerBase = (/* @__PURE__ */ useRuntimeConfig()).app.baseURL;
     const history = routerOptions.history?.(routerBase) ?? createMemoryHistory(routerBase);
-    const routes = routerOptions.routes ? ([__temp, __restore] = executeAsync(() => routerOptions.routes(_routes)), __temp = await __temp, __restore(), __temp) ?? _routes : _routes;
+    const routes2 = routerOptions.routes ? ([__temp, __restore] = executeAsync(() => routerOptions.routes(_routes)), __temp = await __temp, __restore(), __temp) ?? _routes : _routes;
     let startPosition;
     const router = createRouter({
       ...routerOptions,
@@ -696,7 +701,7 @@ const plugin = /* @__PURE__ */ defineNuxtPlugin({
         }
       },
       history,
-      routes
+      routes: routes2
     });
     nuxtApp.vueApp.use(router);
     const previousRoute = shallowRef(router.currentRoute.value);
@@ -967,15 +972,65 @@ const scroll_effects_QrROARY6HoDDuTIpza8_bIC48HVHJpQSQkKBAXpv34g = /* @__PURE__ 
     }
   });
 });
+function useRequestEvent(nuxtApp) {
+  nuxtApp ||= useNuxtApp();
+  return nuxtApp.ssrContext?.event;
+}
+function useRequestFetch() {
+  return useRequestEvent()?.$fetch || globalThis.$fetch;
+}
+function prerenderRoutes(path) {
+  if (!import.meta.prerender) {
+    return;
+  }
+  const paths = toArray$2(path);
+  appendHeader(useRequestEvent(), "x-nitro-prerender", paths.map((p) => encodeURIComponent(p)).join(", "));
+}
+let routes;
+const prerender_server_sqIxOBipVr4FbVMA9kqWL0wT8FPop6sKAXLVfifsJzk = /* @__PURE__ */ defineNuxtPlugin(async () => {
+  let __temp, __restore;
+  if (!import.meta.prerender || hashMode) {
+    return;
+  }
+  if (routes && !routes.length) {
+    return;
+  }
+  routes ||= Array.from(processRoutes(([__temp, __restore] = executeAsync(() => routerOptions.routes?.(_routes)), __temp = await __temp, __restore(), __temp) ?? _routes));
+  const batch = routes.splice(0, 10);
+  prerenderRoutes(batch);
+});
+const OPTIONAL_PARAM_RE = /^\/?:.*(?:\?|\(\.\*\)\*)$/;
+function shouldPrerender(path) {
+  return crawlLinks;
+}
+function processRoutes(routes2, currentPath = "/", routesToPrerender = /* @__PURE__ */ new Set()) {
+  for (const route of routes2) {
+    if (OPTIONAL_PARAM_RE.test(route.path) && !route.children?.length && shouldPrerender()) {
+      routesToPrerender.add(currentPath);
+    }
+    if (route.path.includes(":")) {
+      continue;
+    }
+    const fullPath = joinURL(currentPath, route.path);
+    {
+      routesToPrerender.add(fullPath);
+    }
+    if (route.children) {
+      processRoutes(route.children, fullPath, routesToPrerender);
+    }
+  }
+  return routesToPrerender;
+}
 const plugins = [
   unhead_k2P3m_ZDyjlr2mMYnoDPwavjsDN8hBlk9cFai0bbopU,
   plugin,
   revive_payload_server_MVtmlZaQpj6ApFmshWfUWl5PehCebzaBf2NuRMiIbms,
   components_plugin_z4hgvsiddfKkfXTP6M8M4zG5Cb7sGnDhcryKVM45Di4,
-  scroll_effects_QrROARY6HoDDuTIpza8_bIC48HVHJpQSQkKBAXpv34g
+  scroll_effects_QrROARY6HoDDuTIpza8_bIC48HVHJpQSQkKBAXpv34g,
+  prerender_server_sqIxOBipVr4FbVMA9kqWL0wT8FPop6sKAXLVfifsJzk
 ];
 const layouts = {
-  default: defineAsyncComponent(() => import("./_nuxt/default-BBL38uy1.js").then((m) => m.default || m))
+  default: defineAsyncComponent(() => import("./_nuxt/default-DSRWXp1l.js").then((m) => m.default || m))
 };
 const routeRulesMatcher = _routeRulesMatcher;
 const LayoutLoader = defineComponent({
@@ -1275,7 +1330,7 @@ const _sfc_main$1 = {
     const statusText = _error.statusMessage ?? (is404 ? "Page Not Found" : "Internal Server Error");
     const description = _error.message || _error.toString();
     const stack = void 0;
-    const _Error404 = defineAsyncComponent(() => import("./_nuxt/error-404-BTfG4TYB.js"));
+    const _Error404 = defineAsyncComponent(() => import("./_nuxt/error-404-BXo3Nrnl.js"));
     const _Error = defineAsyncComponent(() => import("./_nuxt/error-500-DIjMP9S9.js"));
     const ErrorTemplate = is404 ? _Error404 : _Error;
     return (_ctx, _push, _parent, _attrs) => {
@@ -1370,14 +1425,15 @@ const entry_default = ((ssrContext) => entry(ssrContext));
 export {
   _export_sfc as _,
   asyncDataDefaults as a,
-  useRoute as b,
+  useRequestFetch as b,
   createError as c,
-  useRouter as d,
+  useRoute as d,
   entry_default as default,
-  encodeRoutePath as e,
+  useRouter as e,
   fetchDefaults as f,
-  useRuntimeConfig as g,
-  nuxtLinkDefaults as h,
+  encodeRoutePath as g,
+  useRuntimeConfig as h,
+  nuxtLinkDefaults as i,
   navigateTo as n,
   resolveRouteObject as r,
   sanitizeTag as s,

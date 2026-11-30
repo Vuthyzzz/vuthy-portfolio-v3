@@ -49,7 +49,6 @@ export const remediationItems: RemediationItem[] = [
   {
     ref: '8.2',
     title: 'Authentication Middleware Bypass via Trailing Slash',
-    slug: '8-2-authentication-middleware-bypass-trailing-slash',
     layers: [
       { component: 'Backend API / Router', role: 'Fix here' },
       { component: 'JWT Authentication Middleware', role: 'Fix here' },
@@ -71,7 +70,6 @@ export const remediationItems: RemediationItem[] = [
   {
     ref: '8.1',
     title: 'Unauthenticated Internal Information Disclosure (root path)',
-    slug: '8-1-unauthenticated-internal-information-disclosure',
     layers: [
       { component: 'Backend API', role: 'Primary', note: 'Fix here' },
       { component: 'Root / route handler', role: 'Fix here' },
@@ -91,7 +89,6 @@ export const remediationItems: RemediationItem[] = [
   {
     ref: '8.3',
     title: 'HTTP Strict Transport Security (HSTS) Present but Disabled (max-age=0)',
-    slug: '8-3-hsts-present-but-disabled',
     layers: [
       { component: 'Cloudflare Edge / proxy response', role: 'Check first' }
     ],
@@ -109,7 +106,6 @@ export const remediationItems: RemediationItem[] = [
   {
     ref: '8.4',
     title: 'Missing Content-Security-Policy (CSP)',
-    slug: '8-4-missing-content-security-policy',
     layers: [
       { component: 'Nuxt.js / Vue Frontend', role: 'Important', note: 'CSP protects browser-side resources' },
       { component: 'Backend', role: 'Conditional', note: 'If backend serves HTML' },
@@ -128,7 +124,6 @@ export const remediationItems: RemediationItem[] = [
   {
     ref: '8.5',
     title: 'HTTP Method Over-Acceptance (PUT/DELETE)',
-    slug: '8-5-http-method-over-acceptance',
     layers: [
       { component: 'Backend API Router / controller / route configuration', role: 'Fix here' },
       { component: 'API Gateway', role: 'Defense-in-depth', note: 'Restrict allowed HTTP methods' },
@@ -146,7 +141,6 @@ export const remediationItems: RemediationItem[] = [
   {
     ref: '8.6',
     title: 'Cookies Missing Secure/HttpOnly Flags',
-    slug: '8-6-cookies-missing-secure-httponly',
     layers: [
       { component: 'Frontend / Nuxt.js', role: 'Important', note: 'High if it creates/manages cookies' },
       { component: 'Backend API', role: 'Primary', note: 'If API creates authentication cookies' },
@@ -165,7 +159,6 @@ export const remediationItems: RemediationItem[] = [
   {
     ref: '8.7',
     title: 'HTTP 500 Returned Instead of 401 for Missing Authentication',
-    slug: '8-7-http-500-returned-instead-of-401',
     layers: [
       { component: 'Backend API', role: 'Fix here' }
     ],

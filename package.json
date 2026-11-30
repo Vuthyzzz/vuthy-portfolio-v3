@@ -6,6 +6,7 @@
     "dev": "nuxt dev",
     "build": "nuxt build",
     "generate": "nuxt generate",
+    "check": "nuxt typecheck",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare"
   },
@@ -15,6 +16,8 @@
     "vue-router": "^4.5.0"
   },
   "devDependencies": {
-    "typescript": "^5.8.2"
+    "@types/node": "^26.6.11",
+    "typescript": "^5.8.2",
+    "vue-tsc": "^3.3.14"
   }
 }

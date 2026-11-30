@@ -1,1 +1,0 @@
-import{e as a,c as o,t as r,g as n,u as c,o as i,l as p}from"./BlzoqSiu.js";const v=a({__name:"SeverityBadge",props:{severity:{}},setup(e){const s=e,t=p(()=>`badge sev-${s.severity.toLowerCase()}`);return(l,m)=>(i(),o("span",{class:n(c(t))},r(e.severity),3))}});export{v as _};

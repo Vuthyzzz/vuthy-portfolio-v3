@@ -13,7 +13,9 @@ export type Severity = 'VMware vSphere Kubernetes Service' | 'Oracle'| 'Red Hat'
  * Sub-folders work too: `publicImage('findings/8-1-info-disclosure.png')`.
  */
 export function publicImage(fileName: string): string {
-  return '/assets/images/' + fileName.split('/').map(encodeURIComponent).join('/')
+  const baseURL = import.meta.env.BASE_URL || '/'
+  return `${baseURL.replace(/\/$/, '')}/assets/images/` +
+    fileName.split('/').map(encodeURIComponent).join('/')
 }
 
 export interface Finding {
